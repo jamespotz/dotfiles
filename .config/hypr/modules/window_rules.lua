@@ -64,14 +64,6 @@ rule({
   center = true
 })
 
-hl.window_rule({
-  name  = "float-zoom-popups",
-  match = {
-    class = "^(zoom)$",
-  },
-  float = true,
-})
-
 local float_titles = {
   "Open File", "gopeed"
 }

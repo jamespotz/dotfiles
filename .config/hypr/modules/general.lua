@@ -20,7 +20,9 @@ hl.config({
     hover_icon_on_border = true,
   },
 
-
+  render = {
+    cm_auto_hdr = 0, -- don't switch DP-1 to HDR when fullscreen apps request it
+  },
 
   master = {
     new_status = "master",
