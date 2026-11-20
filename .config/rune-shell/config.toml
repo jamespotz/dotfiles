@@ -1,0 +1,156 @@
+[bar]
+height = 32
+width = 0
+radius = 0.0
+margin_top = 0
+margin_x = 0
+padding = 6.0
+spacing = 10.0
+gap = 16
+font = "Inter"
+font_size = 14.5
+font_weight = "automatic"
+pixel_font_weight = "regular"
+blur = false
+look = "pixel"
+pixel_font = "pixelify_sans"
+icon_font = "Material Symbols Rounded"
+border_width = 0.0
+border_style = "solid"
+border_edges = "auto"
+border_color = "#fff33f33"
+shadow = false
+shadow_blur = 13.0
+shadow_offset = 12.0
+shadow_color = "#00000065"
+outputs = []
+left = [
+    "workspaces",
+    "media",
+]
+center = [
+    "clock",
+    "updates",
+    "capture",
+]
+right = [
+    "device_battery",
+    "stats",
+    "tray",
+    "bluetooth",
+    "network",
+    "volume",
+    "battery",
+    "weather",
+    "notifications",
+    "quick_settings",
+]
+
+[workspaces]
+min = 5
+
+[clock]
+format = "%a %d %b  %I:%M %P"
+icon = "schedule"
+
+[window_title]
+max_chars = 50
+
+[animations]
+enabled = true
+duration_ms = 250
+reduce_motion = false
+
+[launcher]
+terminal = "kitty"
+
+[notifications]
+timeout_ms = 5000
+history = 100
+dnd = false
+
+[weather]
+location = "Asingan, Ilocos, Philippines"
+latitude = 16.0051
+longitude = 120.6695
+imperial = false
+
+[capture]
+screenshot_dir = "~/Pictures/Screenshots"
+copy = true
+record_dir = "~/Videos/Recordings"
+record_audio = true
+fps = 60
+ocr_lang = "eng"
+
+[calendar]
+urls = ["https://calendar.google.com/calendar/ical/james%40goose.pet/private-f3d66bbf8d19dfdb6c6a48931be87f5b/basic.ics"]
+remind_minutes = 10
+
+[power]
+lock_command = "hyprlock"
+
+[theme]
+source = "preset"
+preset = "Coffee Bean"
+scheme = "tonal_spot"
+dark = true
+apps = [
+    "gtk4",
+    "gtk3",
+    "kde",
+    "qt",
+    "kiro",
+    "zed",
+    "nvim",
+    "yazi",
+    "btop",
+    "ghostty",
+    "kitty",
+    "vscode",
+    "vivaldi",
+]
+
+[wallpaper]
+dir = "~/Pictures/Wallpapers"
+current = "/home/jamespotz/Pictures/Wallpapers/be_still_8bit.png"
+
+[equalizer]
+enabled = true
+bands = [
+    4.0,
+    3.0,
+    2.0,
+    0.0,
+    -1.0,
+    -1.0,
+    1.0,
+    2.0,
+    3.0,
+    4.0,
+]
+
+[colors]
+background = "#140e0b"
+foreground = "#ecdcc8"
+accent = "#d4a373"
+on_accent = "#1c1410"
+muted = "#7a5f4b"
+urgent = "#d0675a"
+
+[hyprland]
+
+[lock]
+enabled = true
+background = "wallpaper"
+effect = "pixelate"
+strength = 60
+dim = 45
+clock_24h = true
+show_date = true
+show_user = true
+show_media = true
+show_status = true
+hint = "Enter your password"
+grace_seconds = 0
+hide_cursor = true

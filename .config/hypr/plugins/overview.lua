@@ -26,10 +26,10 @@ if hl.plugin.scrolloverview then
 end
 
 if hl.plugin.gloview then
-  hl.bind("SUPER + TAB", hl.plugin.gloview.toggle, { description = "Toggle Gloview" })
-  hl.bind("SUPER + SHIFT + TAB", hl.plugin.gloview.desktop, { description = "Toggle Gloview Desktop" })
-  hl.bind("SUPER + CTRL + TAB", hl.plugin.gloview.allworkspaces, { description = "Toogle Gloview All Workspace" })
+  hl.bind("SUPER + TAB", hl.plugin.gloview.toggle)
+  hl.bind("SUPER + SHIFT + TAB", hl.plugin.gloview.desktop)
+  hl.bind("SUPER + CTRL + TAB", hl.plugin.gloview.allworkspaces)
 
-  hl.bind("SUPER + bracketright", hl.plugin.gloview.next, { description = "Gloview next" })
-  hl.bind("SUPER + bracketleft", hl.plugin.gloview.prev, { description = "Gloview previous" })
+  hl.bind("SUPER + bracketright", hl.plugin.gloview.next)
+  hl.bind("SUPER + bracketleft", hl.plugin.gloview.prev)
 end

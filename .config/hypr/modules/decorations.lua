@@ -82,7 +82,7 @@ hl.config({
     },
 
     glow = {
-      enabled = true,
+      enabled = false,
       range = 14,
       render_power = 3,
     },

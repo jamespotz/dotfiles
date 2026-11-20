@@ -38,3 +38,7 @@ hl.env("XDG_DATA_DIRS",
 
 
 hl.env("HYPRGLASS_SKIP_VERSION_CHECK", "1")
+
+-- Optimizations
+hl.env("VK_LOADER_DRIVERS_SELECT", "*nvidia*")
+hl.env("__EGL_VENDOR_LIBRARY_FILENAMES", "/usr/share/glvnd/egl_vendor.d/10_nvidia.json")
