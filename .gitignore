@@ -13,3 +13,4 @@ fish_variables
 apps/eventbus/serverless.yml
 apps/eventbus/.env
 .zsh_modules/plugins
+.references

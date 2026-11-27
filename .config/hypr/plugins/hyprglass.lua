@@ -16,7 +16,7 @@ if hl.plugin.hyprglass then
   hg.layer("helios:osd", { mask_mode = "region", mask_threshold = 0.33 })
 
   -- Rune Shell
-  hg.layer("rune-bar", { mask_mode = "alpha", mask_threshold = 0.3 })
+  hg.layer("rune-bar", { mask_mode = "alpha", mask_threshold = 0.8 })
   hg.layer("rune-panel", { mask_mode = "alpha", mask_threshold = 0.3 })
   hg.layer("rune-settings", { mask_mode = "alpha", mask_threshold = 0.3 })
   hg.layer("rune-notifications", { mask_mode = "alpha", mask_threshold = 0.3 })

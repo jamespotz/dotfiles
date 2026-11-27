@@ -4,33 +4,39 @@ width = 0
 radius = 0.0
 margin_top = 0
 margin_x = 0
-padding = 6.0
+padding = 5.0
 spacing = 10.0
 gap = 16
-font = "Inter"
-font_size = 14.5
-font_weight = "automatic"
-pixel_font_weight = "regular"
-blur = false
-look = "pixel"
-pixel_font = "pixelify_sans"
+font = "SF Pro Display"
+font_size = 13.5
+stats_cpu = true
+stats_memory = true
+stats_temperature = true
+font_weight = "medium"
+pixel_font_weight = "automatic"
+blur = true
+look = "smooth"
+pixel_font = "retro_pixel_cute_prop"
 icon_font = "Material Symbols Rounded"
 border_width = 0.0
 border_style = "solid"
-border_edges = "auto"
-border_color = "#fff33f33"
-shadow = false
-shadow_blur = 13.0
-shadow_offset = 12.0
-shadow_color = "#00000065"
+border_edges = "bottom"
+border_color = "#fabd2f"
+shadow = true
+shadow_blur = 12.0
+shadow_offset = 6.0
+shadow_color = "#000000a0"
 outputs = []
 left = [
-    "workspaces",
+    { widget = "workspaces", border = { visible = false, width = 1.0, gap = 3.0, line = "solid", edges = { top = true, right = true, bottom = true, left = true }, color = "accent", opacity = 0.8, radius = 5.0 }, border_width = 0.0 },
     "media",
+    "window_title",
 ]
 center = [
     "clock",
+    "upcoming_event",
     "updates",
+    "focus",
     "capture",
 ]
 right = [
@@ -45,6 +51,21 @@ right = [
     "notifications",
     "quick_settings",
 ]
+
+[bar.widget_borders]
+visible = false
+width = 1.0
+gap = 3.0
+line = "solid"
+color = "accent"
+opacity = 0.8
+radius = 5.0
+
+[bar.widget_borders.edges]
+top = true
+right = true
+bottom = true
+left = true
 
 [workspaces]
 min = 5
@@ -85,6 +106,7 @@ ocr_lang = "eng"
 
 [calendar]
 urls = ["https://calendar.google.com/calendar/ical/james%40goose.pet/private-f3d66bbf8d19dfdb6c6a48931be87f5b/basic.ics"]
+names = ["Goose"]
 remind_minutes = 10
 
 [power]
@@ -92,7 +114,7 @@ lock_command = "hyprlock"
 
 [theme]
 source = "preset"
-preset = "Coffee Bean"
+preset = "Rune Tide"
 scheme = "tonal_spot"
 dark = true
 apps = [
@@ -131,12 +153,12 @@ bands = [
 ]
 
 [colors]
-background = "#140e0b"
-foreground = "#ecdcc8"
-accent = "#d4a373"
-on_accent = "#1c1410"
-muted = "#7a5f4b"
-urgent = "#d0675a"
+background = "#181e28"
+foreground = "#eef3fc"
+accent = "#9cc6ff"
+on_accent = "#102641"
+muted = "#a5b3c8"
+urgent = "#ff929b"
 
 [hyprland]
 

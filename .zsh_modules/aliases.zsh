@@ -7,3 +7,4 @@ alias mv='mv -i'
 alias mkdir='mkdir -p'
 alias update='sudo dnf update'
 alias lg='lazygit'
+alias ccw="CLAUDE_CONFIG_DIR=~/.claude-work claude"

@@ -1,6 +1,9 @@
 # =========================================================
 # History
 # =========================================================
+: ${XDG_STATE_HOME:=$HOME/.local/state}
+: ${XDG_CACHE_HOME:=$HOME/.cache}
+mkdir -p "$XDG_STATE_HOME/zsh" "$XDG_CACHE_HOME/zsh"
 HISTFILE="$XDG_STATE_HOME/zsh/history"
 HISTSIZE=100000
 SAVEHIST=100000

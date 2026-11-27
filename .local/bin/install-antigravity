@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Default to checking the Downloads folder if no archive path is passed as an argument
+ARCHIVE_PATH="${1:-$(find "$HOME/Downloads" -maxdepth 1 -name "Antigravity*.tar.gz" -print -quit)}"
+
+if [[ -z "$ARCHIVE_PATH" || ! -f "$ARCHIVE_PATH" ]]; then
+    echo "Error: Could not find Antigravity*.tar.gz in $HOME/Downloads."
+    echo "Usage: $0 [/path/to/Antigravity.tar.gz]"
+    exit 1
+fi
+
+INSTALL_DIR="/opt/antigravity"
+DESKTOP_FILE="$HOME/.local/share/applications/antigravity.desktop"
+
+echo "==> Found archive: $ARCHIVE_PATH"
+echo "==> Extracting to $INSTALL_DIR..."
+sudo rm -rf "$INSTALL_DIR"
+sudo mkdir -p "$INSTALL_DIR"
+sudo tar -xzf "$ARCHIVE_PATH" -C "$INSTALL_DIR" --strip-components=1
+
+# Locate the main executable and an icon dynamically
+EXEC_PATH=$(find "$INSTALL_DIR" -maxdepth 2 -type f -executable \( -iname "antigravity" -o -iname "antigravity-bin" \) | head -n 1)
+ICON_PATH=$(find "$INSTALL_DIR" -type f \( -iname "*antigravity*.png" -o -iname "*code*.png" -o -iname "*.png" \) | head -n 1)
+
+if [[ -z "$EXEC_PATH" ]]; then
+    echo "Error: Could not find the Antigravity executable inside $INSTALL_DIR."
+    exit 1
+fi
+
+echo "==> Creating symlink in /usr/local/bin/antigravity..."
+sudo ln -sf "$EXEC_PATH" /usr/local/bin/antigravity
+
+echo "==> Creating desktop launcher entry..."
+mkdir -p "$HOME/.local/share/applications"
+cat << EOF > "$DESKTOP_FILE"
+[Desktop Entry]
+Name=Google Antigravity
+Comment=Agent-first coding environment
+Exec=$EXEC_PATH %F
+Icon=${ICON_PATH:-utilities-terminal}
+Type=Application
+Categories=Development;IDE;
+StartupWMClass=Antigravity
+Terminal=false
+EOF
+
+if command -v update-desktop-database &> /dev/null; then
+    update-desktop-database "$HOME/.local/share/applications" || true
+fi
+
+echo "==> Done! Google Antigravity is installed and available in your launcher."
+
