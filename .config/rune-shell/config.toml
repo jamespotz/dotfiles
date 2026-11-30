@@ -14,7 +14,7 @@ stats_memory = true
 stats_temperature = true
 font_weight = "medium"
 pixel_font_weight = "automatic"
-blur = true
+blur = false
 look = "smooth"
 pixel_font = "retro_pixel_cute_prop"
 icon_font = "Material Symbols Rounded"
@@ -40,6 +40,7 @@ center = [
     "capture",
 ]
 right = [
+    "dev",
     "device_battery",
     "stats",
     "tray",
@@ -84,6 +85,8 @@ reduce_motion = false
 
 [launcher]
 terminal = "kitty"
+editor = "zed"
+project_roots = ["~/Projects"]
 
 [notifications]
 timeout_ms = 5000
@@ -114,7 +117,7 @@ lock_command = "hyprlock"
 
 [theme]
 source = "preset"
-preset = "Rune Tide"
+preset = "Rune Iris"
 scheme = "tonal_spot"
 dark = true
 apps = [
@@ -153,12 +156,12 @@ bands = [
 ]
 
 [colors]
-background = "#181e28"
-foreground = "#eef3fc"
-accent = "#9cc6ff"
-on_accent = "#102641"
-muted = "#a5b3c8"
-urgent = "#ff929b"
+background = "#211d29"
+foreground = "#f3eff8"
+accent = "#c9b3f2"
+on_accent = "#2d1d45"
+muted = "#b5aabe"
+urgent = "#f39ba9"
 
 [hyprland]
 
