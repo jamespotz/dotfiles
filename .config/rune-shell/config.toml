@@ -179,3 +179,9 @@ show_status = true
 hint = "Enter your password"
 grace_seconds = 0
 hide_cursor = true
+
+[idle]
+enabled = true
+dim_minutes = 4
+lock_minutes = 5
+screen_off_minutes = 10

@@ -49,5 +49,7 @@ hl.bind(mainMod .. " + SHIFT + U",
   hl.dsp.exec_cmd("ghostty --gtk-single-instance=false --wait-after-command=true -e topgrade"),
   { description = "Run topgrade" })
 
--- App launchers saved by Helios (browser, file manager, terminal) --------------
-pcall(require, "helios-custom-binds")
+-- Default apps (Settings → Launcher terminal, Settings → Default Apps) --------
+bind(mainMod .. " + T", "launch terminal", "Open terminal")
+bind(mainMod .. " + B", "launch browser", "Open browser")
+bind(mainMod .. " + E", "launch files", "Open file manager")
