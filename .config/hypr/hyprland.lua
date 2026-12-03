@@ -48,4 +48,9 @@ require("modules.layer_rules")
 require("modules.animations")
 utils.safe_load("plugins/init")
 
-require("rune-binds")
+-- rune's installer generates rune-binds.lua; skip until rune is installed
+local rune_binds = io.open(os.getenv("HOME") .. "/.config/hypr/rune-binds.lua")
+if rune_binds then
+  rune_binds:close()
+  utils.safe_load("rune-binds")
+end

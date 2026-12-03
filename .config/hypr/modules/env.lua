@@ -31,10 +31,15 @@ hl.env("NVD_BACKEND", "direct", true)       -- for nvidia-vaapi-driver
 -- Only if you hit problems; can break some apps (e.g. Firefox):
 -- hl.env("GBM_BACKEND", "nvidia-drm", true)
 
-hl.env("XDG_DATA_DIRS",
-  home_dir ..
-  "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:" ..
-  xdg_data_dirs_old)
+-- Dedupe: config reloads re-prepend to the already-prepended value, and every
+-- duplicate makes GTK re-parse the whole icon theme on each app launch.
+local data_dirs, seen = {}, {}
+for dir in (home_dir .. "/.local/share/flatpak/exports/share:/var/lib/flatpak/exports/share:/usr/local/share:/usr/share:" ..
+  xdg_data_dirs_old):gmatch("[^:]+") do
+  local d = dir:gsub("/+$", "")
+  if not seen[d] then seen[d] = true; table.insert(data_dirs, d) end
+end
+hl.env("XDG_DATA_DIRS", table.concat(data_dirs, ":"))
 
 
 hl.env("HYPRGLASS_SKIP_VERSION_CHECK", "1")

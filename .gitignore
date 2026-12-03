@@ -14,3 +14,4 @@ apps/eventbus/serverless.yml
 apps/eventbus/.env
 .zsh_modules/plugins
 .references
+.config/hypr/rune-binds.lua
